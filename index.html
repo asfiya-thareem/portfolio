@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asfiya • Creative Portfolio</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- AOS (Animate on Scroll) -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-light: #ffffff;
+      --bg-dark: #121212;
+      --text-light: #222;
+      --text-dark: #f9f9f9;
+      --primary: #007bff;
+    }
+
+    [data-theme="dark"] {
+      --bg-light: #121212;
+      --bg-dark: #1f1f1f;
+      --text-light: #f9f9f9;
+      --text-dark: #222;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-light);
+      overflow-x: hidden;
+      transition: background 0.5s, color 0.5s;
+    }
+
+    /* Loader */
+    #loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 9999;
+    }
+
+    #loader span {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+      animation: fadeIn 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0.3; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1.05); }
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(270deg, #a1c4fd, #c2e9fb);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    canvas#particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .hero .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .text-gradient {
+      background: linear-gradient(45deg, #007bff, #ff4b2b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Glass Navbar */
+    .navbar {
+      backdrop-filter: blur(15px);
+      background-color: rgba(255, 255, 255, 0.6);
+      transition: 0.3s;
+    }
+
+    [data-theme="dark"] .navbar {
+      background-color: rgba(20, 20, 20, 0.6);
+    }
+
+    /* Card with glass effect */
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    [data-theme="dark"] .card {
+      background: rgba(40, 40, 40, 0.4);
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    /* Floating Buttons */
+    .floating-btn, .top-btn {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      border: none;
+      border-radius: 50%;
+      width: 55px;
+      height: 55px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      cursor: pointer;
+      transition: transform 0.3s;
+      z-index: 1000;
+    }
+
+    .floating-btn {
+      background: linear-gradient(135deg, #007bff, #00d4ff);
+    }
+
+    .floating-btn:hover, .top-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .top-btn {
+      background: #ff4b2b;
+      bottom: 90px;
+      display: none;
+    }
+
+    /* Cursor trail */
+    .trail {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: #007bff;
+      opacity: 0.7;
+      z-index: 10000;
+    }
+
+    /* Dark Mode Toggle */
+    .theme-toggle {
+      position: fixed;
+      top: 15px;
+      right: 20px;
+      background: transparent;
+      border: none;
+      font-size: 1.8rem;
+      color: var(--primary);
+      cursor: pointer;
+      z-index: 1100;
+    }
+
+    footer {
+      background: var(--bg-light);
+      color: var(--text-light);
+      transition: background 0.3s, color 0.3s;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Loader -->
+  <div id="loader">
+    <span>Asfiya</span>
+    <small class="text-muted">Loading creativity...</small>
+  </div>
+
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" id="themeToggle">
+    ☀️
+  </button>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-primary" href="#home">Asfiya</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+          <li class="nav-item"><a href="#skills" class="nav-link">Skills</a></li>
+          <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
+          <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <canvas id="particles"></canvas>
+    <div class="container text-white">
+      <h1 class="fw-bold display-5 mb-3" data-aos="zoom-in">
+        Hi, I'm <span class="text-gradient">Asfiya</span>
+      </h1>
+      <p id="typing-text" class="lead mb-4"></p>
+      <a href="#projects" class="btn btn-light btn-lg me-2 shadow">View Projects</a>
+      <a href="#contact" class="btn btn-outline-light btn-lg">Contact Me</a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-5 bg-light" data-aos="fade-up">
+    <div class="container text-center">
+      <h2 class="fw-bold mb-3">About Me</h2>
+      <p class="text-muted mx-auto" style="max-width: 700px;">
+        I'm a passionate developer who loves crafting beautiful, responsive, and intuitive websites.
+        I aim to bring creativity and precision together in every project I work on.
+      </p>
+      <img src="https://picsum.photos/300/300" alt="Profile" class="rounded-circle mt-4 shadow-lg">
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-5" data-aos="fade-up">
+    <div class="container text-center">
+      <h2 class="fw-bold mb-4">Skills</h2>
+      <div class="row g-4">
+        <div class="col-md-3 col-6"><div class="card p-3">HTML5</div></div>
+        <div class="col-md-3 col-6"><div class="card p-3">CSS3</div></div>
+        <div class="col-md-3 col-6"><div class="card p-3">Bootstrap</div></div>
+        <div class="col-md-3 col-6"><div class="card p-3">JavaScript</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="py-5 bg-light" data-aos="fade-up">
+    <div class="container">
+      <h2 class="fw-bold text-center mb-5">Projects</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card shadow h-100">
+            <img src="https://picsum.photos/600/400?1" class="card-img-top" alt="Project 1">
+            <div class="card-body">
+              <h5 class="fw-semibold">Portfolio Website</h5>
+              <p class="text-muted">A responsive and elegant personal website created using Bootstrap 5.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow h-100">
+            <img src="https://picsum.photos/600/400?2" class="card-img-top" alt="Project 2">
+            <div class="card-body">
+              <h5 class="fw-semibold">Landing Page</h5>
+              <p class="text-muted">Modern, conversion-focused landing page with responsive design.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card shadow h-100">
+            <img src="https://picsum.photos/600/400?3" class="card-img-top" alt="Project 3">
+            <div class="card-body">
+              <h5 class="fw-semibold">Creative Blog UI</h5>
+              <p class="text-muted">Simple and clean blog interface using Bootstrap cards and grid.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-5 text-center" data-aos="fade-up">
+    <div class="container">
+      <h2 class="fw-bold mb-3">Contact Me</h2>
+      <p class="text-muted mb-4">I’d love to collaborate or discuss opportunities!</p>
+      <form class="mx-auto" style="max-width: 600px;">
+        <div class="row g-3">
+          <div class="col-md-6"><input type="text" class="form-control" placeholder="Your Name"></div>
+          <div class="col-md-6"><input type="email" class="form-control" placeholder="Your Email"></div>
+          <div class="col-12"><textarea class="form-control" rows="4" placeholder="Your Message"></textarea></div>
+          <div class="col-12"><button class="btn btn-primary px-4 py-2 mt-2">Send Message</button></div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="py-3 text-center border-top">
+    <small>© <span id="year"></span> Asfiya • Crafted with ❤️ and creativity</small>
+  </footer>
+
+  <button class="floating-btn" onclick="window.location='#contact'">✉️</button>
+  <button class="top-btn" id="topBtn">⬆️</button>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+  <script>
+    // Loader
+    window.addEventListener("load", () => {
+      document.getElementById("loader").style.display = "none";
+      AOS.init({ duration: 1000, once: true });
+      document.getElementById("year").textContent = new Date().getFullYear();
+    });
+
+    // Typing Effect
+    const textArray = ["Front-End Developer", "Creative Designer", "Tech Enthusiast", "Dream Builder"];
+    let i = 0, j = 0;
+    const speed = 100;
+    const typingText = document.getElementById("typing-text");
+
+    function type() {
+      if (j < textArray[i].length) {
+        typingText.textContent += textArray[i].charAt(j);
+        j++;
+        setTimeout(type, speed);
+      } else {
+        setTimeout(erase, 1500);
+      }
+    }
+
+    function erase() {
+      if (j > 0) {
+        typingText.textContent = textArray[i].substring(0, j - 1);
+        j--;
+        setTimeout(erase, 50);
+      } else {
+        i = (i + 1) % textArray.length;
+        setTimeout(type, 300);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", type);
+
+    // Dark/Light mode toggle
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      document.body.dataset.theme = document.body.dataset.theme === "dark" ? "light" : "dark";
+      themeToggle.textContent = document.body.dataset.theme === "dark" ? "🌙" : "☀️";
+      localStorage.setItem("theme", document.body.dataset.theme);
+    });
+    document.body.dataset.theme = localStorage.getItem("theme") || "light";
+
+    // Back to top button
+    const topBtn = document.getElementById("topBtn");
+    window.addEventListener("scroll", () => {
+      topBtn.style.display = window.scrollY > 300 ? "flex" : "none";
+    });
+    topBtn.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+    // Cursor Trail
+    document.addEventListener("mousemove", (e) => {
+      const trail = document.createElement("div");
+      trail.classList.add("trail");
+      trail.style.left = e.pageX + "px";
+      trail.style.top = e.pageY + "px";
+      document.body.appendChild(trail);
+      setTimeout(() => trail.remove(), 500);
+    });
+
+    // Particles Background
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+    let particlesArray = [];
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * innerWidth;
+        this.y = Math.random() * innerHeight;
+        this.size = Math.random() * 2 + 1;
+        this.speedX = Math.random() * 1 - 0.5;
+        this.speedY = Math.random() * 1 - 0.5;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.size > 0.2) this.size -= 0.02;
+      }
+      draw() {
+        ctx.fillStyle = "rgba(255,255,255,0.8)";
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function initParticles() {
+      for (let i = 0; i < 100; i++) {
+        particlesArray.push(new Particle());
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      for (let i = 0; i < particlesArray.length; i++) {
+        particlesArray[i].update();
+        particlesArray[i].draw();
+        if (particlesArray[i].size <= 0.2) particlesArray[i] = new Particle();
+      }
+      requestAnimationFrame(animateParticles);
+    }
+
+    initParticles();
+    animateParticles();
+  </script>
+</body>
+</html>
